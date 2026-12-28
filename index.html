@@ -3,411 +3,328 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 — آدم &amp; أمل</title>
+  <title>أمل 2027</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: linear-gradient(180deg, #fce4ec 0%, #f8bbd0 45%, #fff0f5 100%);
-      color: #3a1c2a;
-      min-height: 100vh;
-      padding: 22px 14px 90px;
+    :root {
+      --bg1: #12091d;
+      --bg2: #281036;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #fff7fb;
+      --muted: #e5cce0;
+      --accent: #ff5d8f;
+      --accent2: #ffc2d1;
     }
-    .wrap { max-width: 460px; margin: 0 auto; }
 
-    /* شاشة الباسورد */
-    .lock-card {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid #f48fb1;
-      border-radius: 24px;
-      padding: 32px 22px;
-      text-align: center;
-      box-shadow: 0 16px 38px rgba(194, 24, 91, 0.14);
-      margin-top: 18vh;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1) 70%);
+      color: var(--text);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
-    .lock-card h1 { font-size: 1.5rem; color: #ad1457; margin-bottom: 8px; }
-    .lock-card p { font-size: 0.95rem; color: #6d3b4e; margin-bottom: 18px; }
-    input {
+
+    .container {
       width: 100%;
-      padding: 13px 14px;
+      max-width: 720px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .hidden { display: none !important; }
+
+    h1 { font-size: 1.7rem; margin-bottom: 8px; text-align: center; }
+    p.sub { color: var(--muted); text-align: center; margin-bottom: 18px; font-size: 0.98rem; }
+
+    .lock-box {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    input {
+      flex: 1;
+      padding: 13px 15px;
       border-radius: 14px;
-      border: 1px solid #ec407a;
-      background: #fff;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--text);
       font-size: 1rem;
-      text-align: center;
-      margin-bottom: 12px;
       outline: none;
     }
-    .btn {
-      width: 100%;
-      padding: 13px 18px;
+
+    button {
+      padding: 12px 18px;
+      border-radius: 14px;
       border: none;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #ec407a, #c2185b);
+      background: linear-gradient(135deg, var(--accent), #ff8fab);
       color: #fff;
-      font-size: 1rem;
       font-weight: 700;
+      font-size: 0.95rem;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(194, 24, 91, 0.25);
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .err { color: #c2185b; font-size: 0.9rem; margin-top: 10px; min-height: 20px; }
 
-    /* الهيرو */
-    .hero {
-      background: linear-gradient(160deg, #2b1024, #5c193a);
-      color: #fff;
-      border-radius: 26px;
-      padding: 36px 20px;
+    button:active { transform: scale(0.97); }
+
+    .error {
+      color: #ff9ebb;
       text-align: center;
+      margin-top: 10px;
+      min-height: 22px;
+      font-size: 0.92rem;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       margin-bottom: 18px;
-      box-shadow: 0 14px 32px rgba(43, 16, 36, 0.25);
-    }
-    .hero .year { font-size: 2.3rem; font-weight: 800; color: #ffd54f; letter-spacing: 2px; }
-    .hero .names { font-size: 1.45rem; margin: 8px 0 10px; font-weight: 700; }
-    .hero p { font-size: 0.98rem; line-height: 1.8; color: #fce4ec; margin-bottom: 18px; }
-    .hero .btn { width: auto; padding: 11px 26px; }
-
-    /* الأقسام */
-    .section-title {
-      text-align: center;
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #880e4f;
-      margin: 22px 0 12px;
+      flex-wrap: wrap;
     }
 
-    /* العداد */
-    .counter-grid {
+    .badge {
+      background: rgba(255, 93, 143, 0.18);
+      border: 1px solid rgba(255, 194, 209, 0.35);
+      color: var(--accent2);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .timer-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 18px 0 24px;
+    }
+
+    @media (max-width: 520px) {
+      .timer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .unit {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .unit .num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent2);
+      display: block;
+    }
+
+    .unit .lbl {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      margin: 18px 0 10px;
+      color: var(--accent2);
+    }
+
+    .boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 10px;
       margin-bottom: 18px;
     }
-    .counter-box {
-      background: rgba(255, 255, 255, 0.9);
+
+    .box-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-align: right;
+      padding: 14px;
+      border-radius: 16px;
+      font-weight: 600;
+    }
+
+    .output-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 194, 209, 0.3);
+      border-radius: 16px;
+      padding: 16px;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 16px;
+      min-height: 60px;
+    }
+
+    .letter {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 14px 8px;
-      text-align: center;
-      box-shadow: 0 6px 16px rgba(136, 14, 79, 0.08);
-    }
-    .counter-box .num { font-size: 1.35rem; font-weight: 800; color: #c2185b; }
-    .counter-box .lbl { font-size: 0.82rem; color: #6d3b4e; margin-top: 2px; }
-
-    /* صناديق الوعود والرسائل */
-    .box-card {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid #f8bbd0;
-      border-radius: 20px;
       padding: 18px;
-      margin-bottom: 12px;
-      cursor: pointer;
-      transition: transform 0.18s ease;
-      box-shadow: 0 8px 20px rgba(136, 14, 79, 0.08);
-    }
-    .box-card:active { transform: scale(0.98); }
-    .box-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 700;
-      color: #ad1457;
-      font-size: 1rem;
-    }
-    .box-badge {
-      background: #fce4ec;
-      color: #c2185b;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-    }
-    .box-content {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed #f48fb1;
-      font-size: 1.03rem;
-      line-height: 1.85;
-      color: #3a1c2a;
-    }
-    .box-card.open .box-content { display: block; }
-
-    /* زر الرسالة الطويلة */
-    .cta-wrap { text-align: center; margin: 22px 0 10px; }
-    .pill-btn {
-      background: #fff;
-      color: #c2185b;
-      border: 2px solid #f48fb1;
-      border-radius: 999px;
-      padding: 13px 28px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(194, 24, 91, 0.15);
-    }
-
-    /* شاشة الرسالة الطويلة */
-    .letter-card {
-      background: rgba(255, 255, 255, 0.97);
-      border: 1.5px solid #f48fb1;
-      border-radius: 26px;
-      padding: 26px 20px;
-      box-shadow: 0 18px 42px rgba(136, 14, 79, 0.16);
-      line-height: 2;
-      font-size: 1.05rem;
+      line-height: 1.95;
+      color: var(--muted);
       white-space: pre-line;
     }
-    .letter-top {
-      text-align: center;
-      color: #ad1457;
-      font-weight: 800;
-      margin-bottom: 14px;
-      font-size: 1.15rem;
-    }
-    .letter-sign {
-      text-align: center;
-      margin-top: 18px;
-      font-weight: 800;
-      color: #c2185b;
-      font-size: 1.15rem;
-    }
-    .back-btn {
-      margin-top: 18px;
-      width: 100%;
-      padding: 12px;
-      border-radius: 16px;
-      border: none;
-      background: #ad1457;
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* زر الصوت */
-    .audio-fab {
-      position: fixed;
-      bottom: 18px;
-      left: 18px;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: none;
-      background: #c2185b;
-      color: #fff;
-      font-size: 1.25rem;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-      z-index: 50;
-    }
-    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="container">
     <!-- شاشة الباسورد -->
-    <div class="lock-card" id="lockScreen">
-      <h1>هدية 2027</h1>
-      <p>اكتب الباسورد علشان تفتح الرسائل</p>
-      <input type="password" id="passInput" placeholder="الباسورد" autocomplete="off" />
-      <button class="btn" id="unlockBtn">فتح</button>
-      <div class="err" id="errMsg"></div>
+    <div id="lockScreen" class="card">
+      <h1>أهلاً بيكي في أمل 2027</h1>
+      <p class="sub">اكتبي كلمة السر عشان تفتحي الصفحة</p>
+      <div class="lock-box">
+        <input id="passInput" type="password" placeholder="كلمة السر..." autocomplete="off" />
+        <button id="unlockBtn" type="button">دخول</button>
+      </div>
+      <div id="lockError" class="error"></div>
     </div>
 
-    <!-- الصفحة الرئيسية -->
-    <div class="hidden" id="mainScreen">
-      <div class="hero">
-        <div class="year">2027</div>
-        <div class="names">آدم ❤️ أمل</div>
-        <p>كل سنة وإنتِ أحلى حاجة في حياتي، ويا رب 2027 تكون كلها فرحة وإحنا سوا ❤️</p>
-        <button class="btn" id="jumpPromisesBtn">دوسي هنا 🫶</button>
+    <!-- المحتوى الرئيسي -->
+    <div id="mainContent" class="card hidden">
+      <div class="topbar">
+        <span class="badge">من 12 نوفمبر 2026</span>
+        <button id="audioBtn" type="button">🎵 تشغيل الأغنية</button>
       </div>
 
-      <div class="section-title">بقانا مع بعض 🙈</div>
-      <div class="counter-grid" id="counterGrid"></div>
+      <h1>الوقت اللي عدّى علينا</h1>
+      <p class="sub">سنين، شهور، أسابيع، أيام، ساعات، دقائق، ثواني</p>
 
-      <div class="section-title" id="promisesSection">الوعود 🤍</div>
-      <div id="promisesList"></div>
-
-      <div class="section-title">رسائل صغيرة من قلبي ليكي 💌</div>
-      <div id="messagesList"></div>
-
-      <div class="cta-wrap">
-        <button class="pill-btn" id="openLetterBtn">دوسي ❤️</button>
+      <div class="timer-grid">
+        <div class="unit"><span id="years" class="num">0</span><span class="lbl">سنين</span></div>
+        <div class="unit"><span id="months" class="num">0</span><span class="lbl">شهور</span></div>
+        <div class="unit"><span id="weeks" class="num">0</span><span class="lbl">أسابيع</span></div>
+        <div class="unit"><span id="days" class="num">0</span><span class="lbl">أيام</span></div>
+        <div class="unit"><span id="hours" class="num">00</span><span class="lbl">ساعات</span></div>
+        <div class="unit"><span id="minutes" class="num">00</span><span class="lbl">دقائق</span></div>
+        <div class="unit"><span id="seconds" class="num">00</span><span class="lbl">ثواني</span></div>
+        <div class="unit"><span class="num">2027</span><span class="lbl">بداية جديدة</span></div>
       </div>
-    </div>
 
-    <!-- الرسالة الطويلة -->
-    <div class="hidden" id="letterScreen">
-      <div class="letter-card">
-        <div class="letter-top">✨ 2027 — لأجمل واحدة في حياتي ❤️ ✨</div>
-        <div id="letterBody"></div>
-        <div class="letter-sign">آدم❤️أمل</div>
+      <h2 class="section-title">صناديق الوعود والرسائل</h2>
+      <div class="boxes">
+        <button class="box-btn" type="button" data-msg="وعدي ليكي إن مهما الدنيا اتغيرت هفضل في ضهرك وسندك.">💌 وعد أول</button>
+        <button class="box-btn" type="button" data-msg="أحلى حاجة حصلت في 2026 كانت وجودك، و2027 جاية بأحلى.">✨ رسالة صغيرة</button>
+        <button class="box-btn" type="button" data-msg="كل ثانية بتعدي والعداد شغال بتأكد إنك دايماً في بالي.">🌙 ذكرى</button>
       </div>
-      <button class="back-btn" id="backBtn">&lt; رجوع</button>
+
+      <div id="boxOutput" class="output-box">دوسي على أي صندوق فوق عشان تقرأي اللي جواه.</div>
+
+      <h2 class="section-title">رسالة ليكي</h2>
+      <div class="letter">كل سنة وإنتي طيبة يا أمل، ويارب 2027 تكون سنة خير وراحة بال وفرحة ليكي.
+عملت الصفحة دي عشان تفضل ذكرى بسيطة فيها وقتنا واللي جاي، ومهما حصل هتفضلي حاجة مميزة.</div>
+
+      <audio id="bgAudio" src="song.mp3" loop preload="auto"></audio>
     </div>
   </div>
 
-  <button class="audio-fab hidden" id="audioFab" title="تشغيل/إيقاف الصوت">🎵</button>
-  <audio id="bgSong" src="song.mp3" loop preload="auto"></audio>
-
   <script>
     const PASS = "love";
-    const START_DATE = new Date("2026-11-12T00:00:00");
-
-    const promises = [
-      "أوعدك أفضل جنبك وأكون سندك في كل وقت.",
-      "أوعدك أفضل أختارك كل يوم وأفضل أحاول أخلي أيامك أحلى.",
-      "أوعدك إن كل سنة جديدة نعيشها سوا تكون أحلى من اللي قبلها."
-    ];
-
-    const shortMessages = [
-      "يمكن مش بعرف أعبر دائماً بالكلام، بس وجودك في حياتي هو أكثر حاجة مخلياني مطمئن ومبسوط كل يوم❤️",
-      "ضحكتك عندي بالدنيا كلها، وأحلى لحظة في يومي هي اللحظة اللي بشوفك فيها مبسوطة ومرتاحة🥰",
-      "لو الزمن رجع بيا ألف مرة، هختارك إنت تاني وتالت من غير لحظة تفكير... بحبك يا امل❤️🌍"
-    ];
-
-    const longLetter = `أول يوم في السنة الجديدة حبيت أكون أول واحد أهنيكي بالسنة الجديدة مش مجرد كلام وخلاص لأ عشان الشهر اللي فات كان من أحلى الحاجات اللي عشتها ووجودك فرق معايا بجد يارب السنة الجديدة تيجي عليكي وهي شايلة معاها كل الخير والضحكة اللي بتنور وشك وراحة البال اللي تستاهليها وكل حاجة نفسك فيها تتحقق خطوة ورا خطوة ومهما الأيام جريت أو الدنيا اتشغلت يارب نفضل دايما سند لبعض وأكون دايما سبب في فرحتك مش العكس كل سنة وأنتي طيبة وبداية سنة حلوة تليق بيكي و يا امل... يمكن الكلام عمره ما هيكفي يوصف قد إيه وجودك معايا مخلي الدنيا ليها طعم تاني بس أنا بحبك أوي ومن كل قلبي.
-
-فرحان ومبسوط أوي إني داخل السنة الجديدة 2027 بأحلى وأجمل وأحن واحدة عرفتها في حياتي كلها، وإنت بجد أجمل نعمة ربنا رزقني بيها.
-
-يا رب تفضلي معايا دايمًا ومنورة أيامي، وتفضل ضحكتك مالية حياتي، وكل سنة وإحنا سوا وأقرب لبعض أكثر وأكثر❤️`;
-
     const lockScreen = document.getElementById("lockScreen");
-    const mainScreen = document.getElementById("mainScreen");
-    const letterScreen = document.getElementById("letterScreen");
+    const mainContent = document.getElementById("mainContent");
     const passInput = document.getElementById("passInput");
-    const errMsg = document.getElementById("errMsg");
-    const bgSong = document.getElementById("bgSong");
-    const audioFab = document.getElementById("audioFab");
-
-    let counterInterval = null;
-
-    function createInteractiveBoxes(containerId, items, prefix, iconClosed) {
-      const container = document.getElementById(containerId);
-      container.innerHTML = "";
-      items.forEach((text, i) => {
-        const card = document.createElement("div");
-        card.className = "box-card";
-        card.innerHTML = `
-          <div class="box-header">
-            <span>${iconClosed} ${prefix} ${i + 1}</span>
-            <span class="box-badge">دوسي هنا</span>
-          </div>
-          <div class="box-content">${text}</div>
-        `;
-        card.addEventListener("click", () => {
-          card.classList.toggle("open");
-          const badge = card.querySelector(".box-badge");
-          badge.textContent = card.classList.contains("open") ? "مفتوح" : "دوسي هنا";
-        });
-        container.appendChild(card);
-      });
-    }
-
-    function updateCounter() {
-      const now = new Date();
-      const grid = document.getElementById("counterGrid");
-
-      if (now <= START_DATE) {
-        grid.innerHTML = `
-          <div class="counter-box"><div class="num">0</div><div class="lbl">سنين</div></div>
-          <div class="counter-box"><div class="num">0</div><div class="lbl">شهور</div></div>
-          <div class="counter-box"><div class="num">0</div><div class="lbl">أسابيع</div></div>
-          <div class="counter-box"><div class="num">0</div><div class="lbl">أيام</div></div>
-          <div class="counter-box"><div class="num">0</div><div class="lbl">ساعات</div></div>
-          <div class="counter-box"><div class="num">0</div><div class="lbl">ثواني</div></div>
-        `;
-        return;
-      }
-
-      let years = now.getFullYear() - START_DATE.getFullYear();
-      let months = now.getMonth() - START_DATE.getMonth();
-      let daysTotal = now.getDate() - START_DATE.getDate();
-
-      if (daysTotal < 0) {
-        months -= 1;
-        const prevMonthLastDay = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-        daysTotal += prevMonthLastDay;
-      }
-      if (months < 0) {
-        years -= 1;
-        months += 12;
-      }
-
-      const weeks = Math.floor(daysTotal / 7);
-      const days = daysTotal % 7;
-
-      const anchor = new Date(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate(),
-        START_DATE.getHours(),
-        START_DATE.getMinutes(),
-        START_DATE.getSeconds()
-      );
-      let remSec = Math.floor((now - anchor) / 1000);
-      if (remSec < 0) remSec += 86400;
-
-      const hours = Math.floor(remSec / 3600);
-      remSec %= 3600;
-      remSec %= 60;
-      const secs = remSec;
-
-      grid.innerHTML = `
-        <div class="counter-box"><div class="num">${years}</div><div class="lbl">سنين</div></div>
-        <div class="counter-box"><div class="num">${months}</div><div class="lbl">شهور</div></div>
-        <div class="counter-box"><div class="num">${weeks}</div><div class="lbl">أسابيع</div></div>
-        <div class="counter-box"><div class="num">${days}</div><div class="lbl">أيام</div></div>
-        <div class="counter-box"><div class="num">${hours}</div><div class="lbl">ساعات</div></div>
-        <div class="counter-box"><div class="num">${secs}</div><div class="lbl">ثواني</div></div>
-      `;
-    }
+    const unlockBtn = document.getElementById("unlockBtn");
+    const lockError = document.getElementById("lockError");
+    const audio = document.getElementById("bgAudio");
+    const audioBtn = document.getElementById("audioBtn");
 
     function unlock() {
-      if (passInput.value.trim() === PASS) {
+      if (passInput.value.trim().toLowerCase() === PASS) {
         lockScreen.classList.add("hidden");
-        mainScreen.classList.remove("hidden");
-        audioFab.classList.remove("hidden");
-        createInteractiveBoxes("promisesList", promises, "وعد", "🤍");
-        createInteractiveBoxes("messagesList", shortMessages, "صندوق", "🎁");
-        document.getElementById("letterBody").textContent = longLetter;
-        updateCounter();
-        if (counterInterval) clearInterval(counterInterval);
-        counterInterval = setInterval(updateCounter, 1000);
-        bgSong.play().catch(() => {});
+        mainContent.classList.remove("hidden");
+        lockError.textContent = "";
+        audio.play().then(() => {
+          audioBtn.textContent = "⏸️ إيقاف الأغنية";
+        }).catch(() => {
+          audioBtn.textContent = "🎵 تشغيل الأغنية";
+        });
       } else {
-        errMsg.textContent = "الباسورد غلط، جرّب تاني.";
+        lockError.textContent = "كلمة السر غلط، جرّب تاني.";
       }
     }
 
-    document.getElementById("unlockBtn").addEventListener("click", unlock);
-    passInput.addEventListener("keydown", (e) => { if (e.key === "Enter") unlock(); });
-
-    document.getElementById("jumpPromisesBtn").addEventListener("click", () => {
-      document.getElementById("promisesSection").scrollIntoView({ behavior: "smooth" });
+    unlockBtn.addEventListener("click", unlock);
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
     });
 
-    document.getElementById("openLetterBtn").addEventListener("click", () => {
-      mainScreen.classList.add("hidden");
-      letterScreen.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    document.getElementById("backBtn").addEventListener("click", () => {
-      letterScreen.classList.add("hidden");
-      mainScreen.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    audioFab.addEventListener("click", () => {
-      if (bgSong.paused) {
-        bgSong.play().catch(() => {});
-        audioFab.textContent = "🎵";
+    audioBtn.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play().then(() => {
+          audioBtn.textContent = "⏸️ إيقاف الأغنية";
+        }).catch(() => {});
       } else {
-        bgSong.pause();
-        audioFab.textContent = "🔇";
+        audio.pause();
+        audioBtn.textContent = "🎵 تشغيل الأغنية";
       }
     });
+
+    document.querySelectorAll(".box-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("boxOutput").textContent = btn.dataset.msg;
+      });
+    });
+
+    // بداية العداد: 12 نوفمبر 2026 الساعة 00:00:00 (الشهر 10 في JS = نوفمبر)
+    const startDate = new Date(2026, 10, 12, 0, 0, 0);
+
+    function updateTimer() {
+      const now = new Date();
+      if (now < startDate) return;
+
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth();
+      let days = now.getDate() - startDate.getDate();
+      let hours = now.getHours() - startDate.getHours();
+      let minutes = now.getMinutes() - startDate.getMinutes();
+      let seconds = now.getSeconds() - startDate.getSeconds();
+
+      if (seconds < 0) { seconds += 60; minutes--; }
+      if (minutes < 0) { minutes += 60; hours--; }
+      if (hours < 0) { hours += 24; days--; }
+
+      if (days < 0) {
+        const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthDays;
+        months--;
+      }
+      if (months < 0) {
+        months += 12;
+        years--;
+      }
+
+      const weeks = Math.floor(days / 7);
+      days = days % 7;
+
+      const pad = (n) => String(n).padStart(2, "0");
+
+      document.getElementById("years").textContent = years;
+      document.getElementById("months").textContent = months;
+      document.getElementById("weeks").textContent = weeks;
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = pad(hours);
+      document.getElementById("minutes").textContent = pad(minutes);
+      document.getElementById("seconds").textContent = pad(seconds);
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
   </script>
 </body>
 </html>
